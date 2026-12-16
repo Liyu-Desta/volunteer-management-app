@@ -1,0 +1,10 @@
+# Build output and dependencies (do not commit)
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+Back-end/node_modules/
+Back-end/dist/
+Back-end/src/**/*.js
+.env

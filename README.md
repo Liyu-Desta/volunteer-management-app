@@ -1,60 +1,51 @@
-Welcome to the Volunteers Management System repository! This mobile app system aims to connect volunteers with volunteer opportunities and simplify the management of volunteer programs. It provides a user-friendly interface for administrators and volunteers to interact with the platform. With the Volunteer Booking System, administrators can create, update, and manage volunteer opportunities, while volunteers can browse and book these opportunities.
+# Volunteer Management App
 
+A mobile app that connects volunteers with volunteer opportunities. Admins create and manage
+opportunities and users; volunteers sign up, browse opportunities and book them.
 
-## Getting Started
+This was a **4-person university team project (May 2024)**, built by
+[Liyu Desta](https://github.com/Liyu-Desta), [bistycodes](https://github.com/bistycodes),
+[Lamrotibsa](https://github.com/Lamrotibsa) and [helinnatarekegn](https://github.com/helinnatarekegn).
 
+## Features
 
-Features
-This project is a starting point for a Flutter application.
+- **Sign up and log in** with a JWT token; passwords are checked on the server.
+- **Two roles:** admins and volunteers. Admin-only pages and API routes are protected by a role guard.
+- **Admins** create, update and delete volunteer opportunities, see the list of users and can make
+  another user an admin.
+- **Volunteers** browse opportunities, book them, and see and edit their profile.
 
+## How it is built
 
-Authentication
-A few resources to get you started if this is your first Flutter project:
+| Part | Choice |
+| --- | --- |
+| Mobile app | Flutter, with **Bloc** for state management and `go_router` for navigation |
+| App structure | Layers: `presentation/` (screens, events, states), `Application/` (blocs), `Domain/` (models, repository interfaces), `Infrastructure/` (API calls, repository implementations) |
+| Backend | NestJS (TypeScript) in [`Back-end/`](Back-end), with Passport JWT authentication and role guards |
+| Database | MongoDB through Mongoose |
 
-Users can log in securely using their credentials. The system verifies the user's signup status and role before granting access to specific pages.
+## Run it locally
 
+You need Flutter, Node.js and MongoDB running on your computer.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-    Authorization
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```bash
+# 1. Backend (http://localhost:3000)
+cd Back-end
+npm install
+npm run start:dev      # uses mongodb://localhost:27017/Ankelba3 by default
 
+# 2. App, in another terminal
+cd ..
+flutter pub get
+flutter run
+```
 
-  Two types of users are supported: admin and volunteers. Admins have the authority to manage volunteers and volunteer opportunities,              including adding another admin.
+Optional settings for the backend: `MONGODB_URI` (database address) and `JWT_SECRET` (the key that signs
+login tokens). Always set `JWT_SECRET` outside local development.
 
-               
-For help getting started with Flutter development, view the
-    Role Assignment
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-    
-    
-    Users are assigned roles that determine their privileges within the system. Admins can add other users as admins.
-samples, guidance on mobile development, and a full API reference.
+The app calls the API at `http://localhost:3000`, so run it on the web or desktop, or change that address
+for an Android emulator (`http://10.0.2.2:3000`).
 
-    User Registration
-    Volunteers can register within the app, access volunteer opportunities, and can book or  unbook from volunteer opportunities.
+## Design
 
-
-    Feature 1: Admin Dashboard
-    Admins can create, update, view, and delete volunteer opportunities directly from their dashboard.
-
-
-    Feature 2: Volunteer Dashboard
-    Volunteers have access to functionalities such as booking, unbook, and viewing volunteer opportunities through their dashboard.
-
-    Other features :
-    volunteers can create, update, and delete their account
-    admins can also create, update, and delete their account
-
-
-
-
-| Name                | Id           |
-| --------            | --------     |
-| Bisrat Like Melak   | UGR-6177-13  |
-| Liyu Desta Tirago   | UGR-6694-13  |
-|Lamrot Ibsa Mume     | UGR-9571-13  |
-| Helina Tarekegn Arega| UGR-9858-13  |
-
-
-
- Thank you
+The screen designs are in [`Back-end/Ankelba Design.pdf`](Back-end/Ankelba%20Design.pdf).
